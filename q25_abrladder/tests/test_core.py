@@ -65,7 +65,7 @@ CASES = [
     ("统计计数", lambda: counters() == (1, 1)),
     ("单档位", lambda: single() == [800, 800, 800]),
     ("按权重分摊", lambda: pkg.AbrLadder([500]).allocate(10, [1, 1, 1]) == [4, 3, 3] and pkg.AbrLadder([500]).allocate(10, [3, 1]) == [7, 3]),
-    ("分摊守恒", lambda: all(sum(pkg.AbrLadder([500]).allocate(t, [2, 5, 3])) == t and min(pkg.AbrLadder([500]).allocate(t, [2, 5, 3])) >= 1 for t in (3, 7, 10, 101))),
+    ("分摊守恒", lambda: all(sum(pkg.AbrLadder([500]).allocate(t, [2, 5, 3])) == t and min(pkg.AbrLadder([500]).allocate(t, [2, 5, 3])) >= 1 for t in (3, 7, 10, 101)) and pkg.AbrLadder([500]).allocate(10, [2, 5, 3]) == pkg.AbrLadder([500]).allocate(10, [2, 5, 3])),
     ("分摊非法", lambda: bad(lambda: pkg.AbrLadder([500]).allocate(2, [1, 1, 1])) and bad(lambda: pkg.AbrLadder([500]).allocate(10, [])) and bad(lambda: pkg.AbrLadder([500]).allocate(10, [1, 0]))),
     ("非法样本", lambda: bad(lambda: mk().observe(0)) and bad(lambda: mk().observe(float("nan"))) and bad(lambda: mk().pick(float("inf")))),]
 
